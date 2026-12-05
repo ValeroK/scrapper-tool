@@ -2,7 +2,7 @@
 # scrapper-tool — DEFAULT image (Pattern A-E in one container).
 #
 # Bundles:
-#   - Python 3.13 + uv
+#   - Python 3.14 + uv
 #   - scrapper-tool[agent,full]   (MCP + Pattern D Scrapling + Pattern E
 #                                  Camoufox + Patchright + Crawl4AI +
 #                                  browser-use + Tier 1 captcha solver)
@@ -26,7 +26,7 @@
 # Or via compose (default service):
 #   docker compose build scrapper-tool
 
-FROM python:3.13-slim-bookworm AS builder
+FROM python:3.14-slim-bookworm AS builder
 
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
@@ -40,7 +40,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         libxml2-dev \
         libxslt1-dev
 
-COPY --from=ghcr.io/astral-sh/uv:0.5 /uv /uvx /usr/local/bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /uvx /usr/local/bin/
 
 WORKDIR /app
 ENV UV_LINK_MODE=copy
@@ -62,7 +62,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # ---- Stage 2: runtime --------------------------------------------------------
 
-FROM python:3.13-slim-bookworm AS runtime
+FROM python:3.14-slim-bookworm AS runtime
 
 LABEL org.opencontainers.image.title="scrapper-tool" \
       org.opencontainers.image.description="All five patterns in one image — A/B/C HTTP, D Scrapling, E Camoufox + Crawl4AI + browser-use, MCP server. Via lxml override." \

@@ -2,6 +2,41 @@
 
 All notable changes to `scrapper-tool` are recorded here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
+## [4.7.0] - 2026-12-02
+
+### Changed
+
+- **Docker image:** both stages now run `python:3.14-slim-bookworm` (was 3.13),
+  matching the only Python CI tests; the uv image tag moves from 0.5 to 0.13.
+- **Dependencies:** lock refresh, transitive only. Notable: cryptography
+  51.0.0, pyopenssl 26.5.1, lxml 6.2.1, openai 3.62.2, uvicorn 0.55.0,
+  msgspec 0.23.0, httpx2/httpcore2 2.17.0, coverage 7.18.0; full list in the PR.
+  crawl4ai stays on 0.9.5. Ladder unchanged: curl_cffi 0.17.0 is still the
+  newest release, so there are no new impersonation profiles and chrome152
+  stays the head (last live canary: 200 at tls.peet.ws/api/all and at
+  yad2.co.il, recorded in 4.6.1).
+- **Tooling:** pre-commit ruff v0.17.6 (equals the locked ruff) and
+  pre-commit-hooks v6.0.0; setup-uv v10.4.1 in all workflows. camoufox 0.5.9
+  with Camoufox browser 158.0.1-beta.41 is unchanged.
+
+### Held back
+
+- **crawl4ai 0.9.6** and **Scrapling 0.5.2** need `playwright>=1.64.1`;
+  camoufox 0.5.9 needs `playwright<1.63`. They stay on 0.9.5 and 0.5.1 until
+  camoufox lifts its cap.
+- **httpx 0.29.0:** browser-use 0.13.14 pins httpx 0.28.1 exactly.
+- **pydantic-settings 2.16.3, pydantic 2.14.4:** browser-use 0.13.14 pins
+  pydantic-settings 2.15.0 and pydantic 2.13.5 exactly.
+- **browser-use 1.0.9 (cap `<0.14`):** its model writes Python cells run in a
+  REPL subprocess that browser-use itself calls "not a sandbox", so hostile
+  scraped pages could steer code execution; there is no action-only mode, so
+  no sandbox. `Agent.run()` rejects `on_step_end`, and `ChatOllama` is
+  removed.
+- **mcp (cap `<3`)** and **camoufox (cap `<0.6`):** no release exists outside
+  either cap.
+- **Camoufox browser 159.0-beta.43:** camoufox 0.5.9 pairs with
+  158.0.1-beta.41; the CI pin stays.
+
 ## [4.6.1] - 2026-11-28
 
 ### Changed

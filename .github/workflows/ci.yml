@@ -12,7 +12,7 @@ permissions:
 env:
   # The patched-Firefox build the browser-backed tests run against.
   #
-  # This is the one input uv.lock cannot reach. `uv sync` pins camoufox==0.5.4,
+  # This is the one input uv.lock cannot reach. `uv sync` pins camoufox==0.5.9,
   # but that is the 1.3 MB Python package; the ~490 MB browser it drives is
   # fetched separately at launch, and which build that is was never declared
   # anywhere in this repo. Commit bcda42e was green on 2026-08-15 and fails
@@ -48,13 +48,16 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.2.0
+        uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: true
       - name: Install Python ${{ matrix.python-version }}
         run: uv python install ${{ matrix.python-version }}
       - name: Install dependencies
-        run: uv sync --extra dev
+        # --locked: fail if uv.lock is stale against pyproject.toml instead of
+        # silently re-locking it. A plain sync re-locks first, so
+        # tests/unit/test_dependency_pins.py would only ever see a fresh lock.
+        run: uv sync --locked --extra dev
       - name: Ruff lint
         run: uv run ruff check src/ tests/ scripts/
       - name: Ruff format check
@@ -87,13 +90,13 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Set up uv
-        uses: astral-sh/setup-uv@v10.2.0
+        uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: true
       - name: Install Python ${{ matrix.python-version }}
         run: uv python install ${{ matrix.python-version }}
       - name: Install dependencies
-        run: uv sync --extra ${{ matrix.extras }}
+        run: uv sync --locked --extra ${{ matrix.extras }}
         # Note: when extras includes `hostile`, the `[hostile]` extra
         # pulls Scrapling + Playwright; tests that exercise it still
         # mock the Playwright session rather than launch a real browser.
@@ -153,7 +156,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.1
         with:
           enable-cache: true
       - run: uv python install 3.13
@@ -178,7 +181,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.1
       - run: uv python install 3.13
       # `--all-extras` won't work: `[hostile]` and `[llm-agent]` are declared
       # as conflicting in pyproject.toml so each can lock independently; the
@@ -245,7 +248,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.1
       - run: uv python install 3.13
       - run: uv sync --extra dev --extra agent --extra full --extra http
       # The MCP counterpart of openapi-spec-check. Regenerate the tool
@@ -268,7 +271,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: astral-sh/setup-uv@v10.4.1
       - run: uv python install 3.13
       - run: uv sync --extra dev --extra agent --extra full --extra http
       # Regenerate the spec; if it differs from what's committed, the
