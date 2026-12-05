@@ -2,6 +2,14 @@
 
 All notable changes to `scrapper-tool` are recorded here. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Fixed
+
+- **`doctor`:** a missing optional `[cookies]` extra no longer reports the
+  install as `degraded` (exit `1`). The tier still shows `missing` with its fix
+  hint, and `--require-tier cookies` still fails without it.
+
 ## [4.7.0] - 2026-12-02
 
 ### Changed

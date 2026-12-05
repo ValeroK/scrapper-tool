@@ -20,7 +20,8 @@ Exit codes
 ----------
 
 - ``0`` — ready: every tier is ``ok``, deliberately disabled, or blocked by a
-  configuration choice rather than a broken install (see ``_OK_STATES``).
+  configuration choice rather than a broken install (see ``_OK_STATES``). A
+  missing optional extra also counts as ready (see ``_OPTIONAL_TIERS``).
 - ``1`` — degraded: the cheap A/B/C path works, something above it doesn't.
 - ``2`` — not ready: even A/B/C is broken, doctor itself errored, or a
   ``--require-tier`` gate was not met.
@@ -74,6 +75,11 @@ _STATUS_NOT_READY = "not_ready"
 #: with ``--require-tier e2``, and that still fails — see :func:`_resolve_status`,
 #: which only accepts ``ok`` for an explicitly required tier.
 _OK_STATES = frozenset({"ok", "disabled", "blocked"})
+
+#: Tiers whose absence is not a fault. ``cookies`` is a one-shot, host-side
+#: export step that the Docker image leaves out on purpose. Only ``missing`` is
+#: tolerated, and ``--require-tier`` still demands ``ok``.
+_OPTIONAL_TIERS = frozenset({"cookies"})
 
 
 class _TierResult:
@@ -583,7 +589,10 @@ def _resolve_status(tiers: dict[str, _TierResult], *, require_tier: str | None) 
     if tiers["a_b_c"].status not in _OK_STATES:
         return _STATUS_NOT_READY, 2
 
-    if all(result.status in _OK_STATES for result in tiers.values()):
+    if all(
+        result.status in _OK_STATES or (name in _OPTIONAL_TIERS and result.status == "missing")
+        for name, result in tiers.items()
+    ):
         return _STATUS_READY, 0
     return _STATUS_DEGRADED, 1
 
