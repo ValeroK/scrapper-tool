@@ -7630,7 +7630,7 @@ fetchers = [
 
 [[package]]
 name = "scrapper-tool"
-version = "4.7.0"
+version = "4.7.1"
 source = { editable = "." }
 dependencies = [
     { name = "curl-cffi" },

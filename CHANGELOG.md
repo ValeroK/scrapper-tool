@@ -4,11 +4,40 @@ All notable changes to `scrapper-tool` are recorded here. Format follows [Keep a
 
 ## [Unreleased]
 
+## [4.7.1] - 2026-12-05
+
+### Changed
+
+- **Dependencies and image:** unchanged from 4.7.0; only the package version
+  moves. Ladder unchanged: chrome152 stays the head. camoufox 0.5.9 with
+  Camoufox browser 158.0.1-beta.41 is unchanged. crawl4ai stays on 0.9.5.
+
 ### Fixed
 
 - **`doctor`:** a missing optional `[cookies]` extra no longer reports the
   install as `degraded` (exit `1`). The tier still shows `missing` with its fix
   hint, and `--require-tier cookies` still fails without it.
+
+### Held back
+
+Carried over from 4.7.0 and not re-checked: this release moves no
+dependency.
+
+- **crawl4ai 0.9.6** and **Scrapling 0.5.2** need `playwright>=1.64.1`;
+  camoufox 0.5.9 needs `playwright<1.63`. They stay on 0.9.5 and 0.5.1 until
+  camoufox lifts its cap.
+- **httpx 0.29.0:** browser-use 0.13.14 pins httpx 0.28.1 exactly.
+- **pydantic-settings 2.16.3, pydantic 2.14.4:** browser-use 0.13.14 pins
+  pydantic-settings 2.15.0 and pydantic 2.13.5 exactly.
+- **browser-use 1.0.9 (cap `<0.14`):** its model writes Python cells run in a
+  REPL subprocess that browser-use itself calls "not a sandbox", so hostile
+  scraped pages could steer code execution; there is no action-only mode, so
+  no sandbox. `Agent.run()` rejects `on_step_end`, and `ChatOllama` is
+  removed.
+- **mcp (cap `<3`)** and **camoufox (cap `<0.6`):** no release exists outside
+  either cap.
+- **Camoufox browser 159.0-beta.43:** camoufox 0.5.9 pairs with
+  158.0.1-beta.41; the CI pin stays.
 
 ## [4.7.0] - 2026-12-02
 
