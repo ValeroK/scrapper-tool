@@ -245,6 +245,25 @@ class TestStatusResolution:
         status, code = doctor_module._resolve_status(self._tiers(e2="blocked"), require_tier="e2")
         assert (status, code) == ("not_ready", 2)
 
+    def test_missing_cookies_extra_does_not_count_against_health(self) -> None:
+        """The Docker image omits [cookies] on purpose: export is a host-side step."""
+        status, code = doctor_module._resolve_status(
+            self._tiers(cookies="missing"), require_tier=None
+        )
+        assert (status, code) == ("ready", 0)
+
+    def test_require_tier_still_fails_for_missing_cookies(self) -> None:
+        status, code = doctor_module._resolve_status(
+            self._tiers(cookies="missing"), require_tier="cookies"
+        )
+        assert (status, code) == ("not_ready", 2)
+
+    def test_missing_non_optional_tier_is_still_degraded(self) -> None:
+        status, code = doctor_module._resolve_status(
+            self._tiers(render="missing"), require_tier=None
+        )
+        assert (status, code) == ("degraded", 1)
+
     def test_broken_a_b_c_is_not_ready(self) -> None:
         """A/B/C is the floor: below it the install isn't merely degraded."""
         status, code = doctor_module._resolve_status(

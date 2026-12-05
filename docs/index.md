@@ -37,6 +37,6 @@ The `scrapper-tool` command has three subcommands; run any of them with `--help`
 
 | Command | What it does |
 |---------|--------------|
-| `scrapper-tool doctor` | Preflight every cascade tier and print the command that fixes each one that isn't working. Exit `0` ready / `1` degraded / `2` not ready; `--json` and `--require-tier <name>` for CI and container healthchecks. |
+| `scrapper-tool doctor` | Preflight every cascade tier and print the command that fixes each one that isn't working. Exit `0` ready / `1` degraded / `2` not ready (a missing optional `[cookies]` extra does not count as degraded); `--json` and `--require-tier <name>` for CI and container healthchecks. |
 | `scrapper-tool cookies export --domain <host>` | Read a session cookie out of your own browser profile so the cascade can scrape a logged-in page. Host-side only, never sees a password, absent from the MCP surface by design. |
 | `scrapper-tool canary <url>` | Probe a URL through the impersonation ladder and report which profile won — a nightly fingerprint-health check. |
