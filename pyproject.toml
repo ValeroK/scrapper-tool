@@ -76,7 +76,7 @@ agent = ["mcp>=2.1.1,<3"]
 # install. They stay inert unless SCRAPPER_TOOL_CAPTCHA_KEY is set.
 llm-agent = [
     "crawl4ai>=0.9",
-    "browser-use>=0.13.14,<0.14",
+    "browser-use>=0.13.14,<1.1",
     # browser-use imports ``pydantic_settings`` in its config module but
     # never declares it. Until 3.1 that went unnoticed because the mcp
     # 1.x SDK happened to depend on pydantic-settings and dragged it in
