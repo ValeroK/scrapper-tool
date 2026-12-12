@@ -6,10 +6,10 @@ When `use_curl_cffi=True`, `vendor_client` walks `IMPERSONATE_LADDER` top-to-bot
 
 ```python
 IMPERSONATE_LADDER: tuple[BrowserTypeLiteral, ...] = (
-    "chrome152",   # primary — freshest in curl_cffi 0.17.0 (2026-11-14)
+    "chrome154",   # primary — freshest in curl_cffi 0.17.1 (2026-12-12)
     "chrome150",   # fallback — the previous primary; a different JA4
     "safari270",   # diversification (chrome family disproportionately fingerprinted — see curl_cffi#500)
-    "firefox155",  # freshest Firefox
+    "firefox160",  # freshest Firefox
     "chrome133a",  # tail rung, the originally validated primary; last stop before Pattern D (Scrapling)
 )
 ```
