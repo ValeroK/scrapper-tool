@@ -74,7 +74,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 _ENTRY_HEADING = re.compile(r"^## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})$", re.MULTILINE)
 # sha256 of the whole 4.7.0 section as committed in c061e80 (heading to the next
 # "## [" heading). The release history is append-only.
-_CHANGELOG_4_7_0_SHA256 = "fde33fa7d74a4c4f7fb2715dadc7258e85332a0257eaf09418bc37f522c6f64e"
+_CHANGELOG_4_7_1_SHA256 = "c5b601ffd9316a6e3c708e584dfb2cad714168c28bef6be78f97ece0725b1ecd"
 
 
 def _changelog_entries(text: str) -> list[tuple[str, str, str]]:
@@ -187,14 +187,15 @@ def test_changelog_states_ladder_status_with_probe_evidence() -> None:
         if (m := re.fullmatch(r"chrome(\d+)", str(v)))
     ]
     newest = f"chrome{max(numbers)}"
-    if max(numbers) > int(head.removeprefix("chrome")):
+    if "Ladder unchanged" in section:
+        # An unchanged ladder is only honest while no fresher Chrome exists.
+        assert max(numbers) <= int(head.removeprefix("chrome"))
+    else:
         assert newest in section
         for host in ("tls.peet.ws", "yad2.co.il"):
             assert any(
                 host in line and re.search(r"\b\d{3}\b", line) for line in section.splitlines()
             ), f"no probe line with an HTTP status for {host}"
-    else:
-        assert "Ladder unchanged" in section
 
 
 def _bullet_for(held: str, name: str, *needles: str) -> bool:
@@ -237,8 +238,8 @@ def test_changelog_names_the_paired_camoufox_build() -> None:
     assert version in section
 
 
-def test_changelog_entry_is_dated_after_4_7_0_and_history_is_untouched() -> None:
+def test_changelog_entry_is_dated_after_4_7_1_and_history_is_untouched() -> None:
     entries = _changelog_entries((_ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
-    assert entries[1][:2] == ("4.7.0", "2026-12-02")
-    assert datetime.date.fromisoformat(entries[0][1]) > datetime.date(2026, 12, 2)
-    assert hashlib.sha256(entries[1][2].encode()).hexdigest() == _CHANGELOG_4_7_0_SHA256
+    assert entries[1][:2] == ("4.7.1", "2026-12-05")
+    assert datetime.date.fromisoformat(entries[0][1]) > datetime.date(2026, 12, 5)
+    assert hashlib.sha256(entries[1][2].encode()).hexdigest() == _CHANGELOG_4_7_1_SHA256
