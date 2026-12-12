@@ -2,7 +2,7 @@
 
 Walks the impersonation ladder against a target URL and reports which
 profiles return 200 vs 403/blocked. Designed to run from cron / GitHub
-Actions to surface "chrome152 is starting to 403" before any consumer
+Actions to surface "chrome154 is starting to 403" before any consumer
 adapter notices.
 
 Usage::
@@ -10,7 +10,7 @@ Usage::
     scrapper-tool canary https://example.com/api/health
     scrapper-tool canary https://example.com/api/health --json
     scrapper-tool canary https://example.com/api/health \\
-        --profiles chrome152,chrome150,safari270
+        --profiles chrome154,chrome150,safari270
 
 Exit codes
 ----------
