@@ -4,6 +4,57 @@ All notable changes to `scrapper-tool` are recorded here. Format follows [Keep a
 
 ## [Unreleased]
 
+## [4.8.0] - 2026-12-12
+
+### Changed
+
+- **Impersonation ladder:** `chrome154 -> chrome150 -> safari270 -> firefox160
+  -> chrome133a` (was chrome152 / firefox155 in those rungs), from curl_cffi
+  0.17.1, which added chrome154 and firefox160. The single-profile default in
+  `http.py` moves to chrome154 too. Live probe on 2026-12-12, every profile in
+  the new ladder:
+  - tls.peet.ws/api/all: 200 for chrome154 (UA Chrome/154.0.0.0), chrome150,
+    safari270, firefox160 (UA Firefox/160.0) and chrome133a.
+  - yad2.co.il/realestate/forsale: 200 for the same five profiles.
+  - chrome154 has the same JA4 (`t13d1517h2_8daaf6152771_cb7bf5808d99`),
+    Akamai HTTP/2 hash and peetprint as chrome152, so it replaces chrome152
+    instead of adding a rung. firefox160 has the same JA4 as firefox155.
+- **Dependencies:** curl-cffi 0.17.0 -> 0.17.1, fastapi 0.165.0 -> 0.168.0,
+  uvicorn 0.55.0 -> 0.56.0, uvloop 0.23.0 -> 0.24.0, cryptography 51.0.0 ->
+  51.0.1, openai 3.62.2 -> 3.68.0, huggingface-hub 2.5.0 -> 2.7.0, pypdf 7.2.0
+  -> 7.3.1, httpx2/httpcore2 2.17.0 -> 2.18.1, zstandard 0.25.0 -> 0.26.0;
+  the rest of the lock refresh is transitive patch releases.
+- **Tooling:** ruff 0.17.7, pre-commit ruff rev v0.17.7. camoufox 0.5.9 with
+  Camoufox browser 158.0.1-beta.41 is unchanged.
+
+### Held back
+
+- **crawl4ai 0.9.6** and **Scrapling 0.5.2 / 0.5.3** need `playwright>=1.64.1`;
+  camoufox 0.5.9 needs `playwright<1.63` (0.5.10b3 still does). They stay on
+  0.9.5 and 0.5.1 until camoufox lifts its cap.
+- **httpx 0.29.0:** browser-use 0.13.14 pins httpx 0.28.1 exactly.
+- **pydantic-settings 2.16.4, pydantic 2.14.4:** browser-use 0.13.14 pins
+  pydantic-settings 2.15.0 and pydantic 2.13.5 exactly.
+- **browser-use 1.0.12 (cap `<0.14`):** its model writes Python cells run in a
+  REPL subprocess that browser-use itself calls "not a sandbox", so hostile
+  scraped pages could steer code execution; there is no action-only mode, so
+  no sandbox. `Agent.run()` rejects `on_step_end`, and `ChatOllama` is
+  removed.
+- **mcp (cap `<3`)** and **camoufox (cap `<0.6`):** no release exists outside
+  either cap.
+
+### Security
+
+- **orjson 3.13.0 (PYSEC-2026-4403, -4404, -4405, -4406):** pip-audit ignores
+  these four in CI. orjson arrives only through camoufox, fpgen and Scrapling,
+  scrapper-tool never imports it, and 3.13.0 is the latest release with no fix
+  published. 4.7.1 shipped the same orjson. Drop the ignores when a fixed
+  orjson ships.
+- **pillow 13.0.0 (CVE-2026-137940, GHSA-rr9w-vmjp-9cg9):** ignored in CI the
+  same way. The bug is in `ImageMath` integer division and modulo; scrapper-tool
+  uses only `PIL.Image`. 13.0.0 is the latest release with no fix published,
+  and 4.7.1 shipped the same pillow. Drop the ignore when a fixed pillow ships.
+
 ## [4.7.1] - 2026-12-05
 
 ### Changed

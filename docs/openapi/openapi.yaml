@@ -6,7 +6,7 @@ info:
     \ E1 \u2192 E2 auto-escalation ladder server-side so callers don't need per-pattern\
     \ logic. Pattern D (Scrapling) is invoked when the [hostile] extra is installed;\
     \ skipped otherwise (cascade falls through to E1)."
-  version: 4.7.1
+  version: 4.8.0
 paths:
   /health:
     get:
@@ -119,8 +119,8 @@ paths:
       tags:
       - scraping
       summary: "Pattern A/B/C \u2014 TLS-impersonation ladder fetch"
-      description: Walks the impersonation ladder (chrome152 / chrome150 / safari270
-        / firefox155 / chrome133a) until a profile returns non-403/503. With extract_structured=true
+      description: Walks the impersonation ladder (chrome154 / chrome150 / safari270
+        / firefox160 / chrome133a) until a profile returns non-403/503. With extract_structured=true
         (default), also runs Pattern B (extruct JSON-LD / microdata) and Pattern C
         (microdata price).
       operationId: fetch

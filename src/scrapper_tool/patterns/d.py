@@ -1,7 +1,7 @@
 """Pattern D — Hostile sites (Cloudflare Turnstile, Akamai EVA, Distil, …).
 
 Last-resort path when the M2 anti-bot ladder
-(``IMPERSONATE_LADDER``, e.g. ``chrome152 → chrome150 → safari270 → …``) has been
+(``IMPERSONATE_LADDER``, e.g. ``chrome154 → chrome150 → safari270 → …``) has been
 exhausted with all-403 responses. Backed by `Scrapling`_, which ships
 a Playwright-based fetcher with built-in Turnstile auto-solve and
 behavioural-fingerprint mimicry.

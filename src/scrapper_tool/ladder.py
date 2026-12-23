@@ -120,11 +120,20 @@ if TYPE_CHECKING:
 # - firefox155 — Firefox/155.0, JA4 ``t13d1517h2_8daaf6152771_3cbfd9057e0d``
 #   against firefox147's ``t13d1717h2_5b57614c22b0_...``.
 # - chrome133a — tail rung, unchanged (see above).
+#
+# Refreshed 2026-12-12 for curl_cffi 0.17.1, which added chrome154 and
+# firefox160. Both returned 200 from tls.peet.ws/api/all and from yad2.co.il:
+#
+# - chrome154 — Chrome/154.0.0.0 (macOS UA). Same JA4, Akamai HTTP/2 hash and
+#   peetprint as chrome152, so it replaces chrome152 at the head rather than
+#   sitting above it: a chrome152 rung would add a request with no new
+#   fingerprint. chrome150 (JA4 ``..._806a8c22fdea``) stays the second rung.
+# - firefox160 — Firefox/160.0, same JA4 as firefox155; replaces it.
 IMPERSONATE_LADDER: tuple[str, ...] = (
-    "chrome152",
+    "chrome154",
     "chrome150",
     "safari270",
-    "firefox155",
+    "firefox160",
     "chrome133a",
 )
 

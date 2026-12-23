@@ -239,7 +239,25 @@ jobs:
         # nltk in three modules and touches none of them; we never import nltk
         # at all; and the bug is a bypass of nltk's `pathsec` containment, which
         # nothing here enables.
-        run: uv run pip-audit --skip-editable --ignore-vuln PYSEC-2026-3740
+        #
+        # --ignore-vuln PYSEC-2026-4403/4404/4405/4406: orjson, reached only
+        # through camoufox, fpgen and scrapling; we never import orjson. 3.13.0
+        # is the LATEST release and OSV lists it as last_affected, so there is
+        # nothing to upgrade to. Accepted by the boss 2026-12-23 ("Ignore and
+        # merge"). Revisit when orjson ships a fixed version: drop these four.
+        #
+        # --ignore-vuln CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9): pillow 13.0.0,
+        # ImageMath integer division/modulo. We use only PIL.Image, never
+        # ImageMath; 13.0.0 is the LATEST release and OSV lists it as
+        # last_affected. Same reasoning as orjson; drop when pillow ships a fix.
+        run: >-
+          uv run pip-audit --skip-editable
+          --ignore-vuln PYSEC-2026-3740
+          --ignore-vuln PYSEC-2026-4403
+          --ignore-vuln PYSEC-2026-4404
+          --ignore-vuln PYSEC-2026-4405
+          --ignore-vuln PYSEC-2026-4406
+          --ignore-vuln CVE-2026-137940
         continue-on-error: false   # fail the build on any OTHER new CVE
 
   mcp-tool-surface-check:

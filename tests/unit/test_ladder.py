@@ -149,10 +149,10 @@ class TestLadderConfiguration:
     def test_default_ladder_shape(self) -> None:
         """The exported default ladder is the documented chain, in order."""
         assert IMPERSONATE_LADDER == (
-            "chrome152",
+            "chrome154",
             "chrome150",
             "safari270",
-            "firefox155",
+            "firefox160",
             "chrome133a",
         )
 
