@@ -43,6 +43,18 @@ All notable changes to `scrapper-tool` are recorded here. Format follows [Keep a
 - **mcp (cap `<3`)** and **camoufox (cap `<0.6`):** no release exists outside
   either cap.
 
+### Security
+
+- **orjson 3.13.0 (PYSEC-2026-4403, -4404, -4405, -4406):** pip-audit ignores
+  these four in CI. orjson arrives only through camoufox, fpgen and Scrapling,
+  scrapper-tool never imports it, and 3.13.0 is the latest release with no fix
+  published. 4.7.1 shipped the same orjson. Drop the ignores when a fixed
+  orjson ships.
+- **pillow 13.0.0 (CVE-2026-137940, GHSA-rr9w-vmjp-9cg9):** ignored in CI the
+  same way. The bug is in `ImageMath` integer division and modulo; scrapper-tool
+  uses only `PIL.Image`. 13.0.0 is the latest release with no fix published,
+  and 4.7.1 shipped the same pillow. Drop the ignore when a fixed pillow ships.
+
 ## [4.7.1] - 2026-12-05
 
 ### Changed
