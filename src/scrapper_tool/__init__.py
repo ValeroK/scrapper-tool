@@ -72,7 +72,7 @@ from scrapper_tool.proxy import (
     ProxyPool,
 )
 
-__version__ = "4.8.0"
+__version__ = "4.9.0"
 
 
 def _agent_lazy(name: str) -> object:

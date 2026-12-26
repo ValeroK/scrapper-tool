@@ -4,6 +4,51 @@ All notable changes to `scrapper-tool` are recorded here. Format follows [Keep a
 
 ## [Unreleased]
 
+## [4.9.0] - 2026-12-26
+
+### Changed
+
+- **Camoufox:** camoufox 0.5.9 -> 0.5.11, browser build 158.0.1-beta.41 ->
+  159.0-beta.48 (the build camoufox 0.5.11 pairs with). Upstream renamed the
+  project to Camoucat: camoufox 0.5.11 is now a shim over the new `camoucat`
+  and `camoucore` packages and prints a FutureWarning on import. The
+  `camoufox` import, CLI and `~/.cache/camoufox` all still work; CI's
+  `CAMOUFOX_BUILD` pin moves to 159.0-beta.48, and its sync/set/fetch/active
+  step was run locally against the new build on 2026-12-26. Live render and
+  live probe tests: 5 passed.
+- **Dependencies:** browserforge 1.2.4 -> 2.1.0 (our only call sites,
+  `FingerprintGenerator` and `HeaderGenerator`, import and pass the suite),
+  fastapi 0.168.0 -> 0.168.5, uvicorn 0.56.0 -> 0.58.0, prometheus-client
+  0.26.0 -> 0.27.0, pyyaml 6.0.4 -> 6.0.5, openai 3.68.0 -> 3.76.1,
+  sse-starlette 3.7.1 -> 4.0.2 and starlette 1.10.0 -> 1.11.2 (via mcp /
+  fastapi), tokenizers 0.23.3 -> 1.0.1 (via crawl4ai); the rest of the lock
+  refresh is transitive patch releases.
+- **Tooling:** ruff 0.17.8 (pre-commit rev v0.17.8), mypy 2.5.0. mypy 2.5
+  narrows the `llm` Literal exhaustively and flags the unknown-backend
+  fallback in `get_llm_backend` as unreachable; the runtime guard stays, with
+  a targeted ignore.
+- **Impersonation ladder:** unchanged (`chrome154 -> chrome150 -> safari270 ->
+  firefox160 -> chrome133a`). curl_cffi 0.17.1 is still the latest release, so
+  there are no new profiles. Live canary 2026-12-26, chrome154:
+  - tls.peet.ws/api/all: 200.
+  - yad2.co.il/realestate/forsale: 200.
+
+### Held back
+
+- **Scrapling 0.5.4** and **crawl4ai 0.9.7** need `playwright>=1.63`;
+  every camoufox/camoucat release, 0.5.11 included, needs `playwright<1.63`.
+  They stay on 0.5.1 and 0.9.5 until camoufox lifts its cap.
+- **httpx 0.29.0, pydantic 2.14.4, pydantic-settings 2.16.4:** browser-use
+  0.13.14 pins httpx 0.28.1, pydantic 2.13.5 and pydantic-settings 2.15.0
+  exactly.
+- **browser-use 1.0.12 (cap `<0.14`):** its model writes Python cells run in a
+  REPL subprocess that browser-use itself calls "not a sandbox", so hostile
+  scraped pages could steer code execution; there is no action-only mode, so
+  no sandbox. `Agent.run()` rejects `on_step_end`, and `ChatOllama` is
+  removed.
+- **mcp (cap `<3`)** and **camoufox (cap `<0.6`):** no release exists outside
+  either cap.
+
 ## [4.8.0] - 2026-12-12
 
 ### Changed
