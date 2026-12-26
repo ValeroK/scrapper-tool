@@ -74,7 +74,7 @@ _ROOT = Path(__file__).resolve().parents[2]
 _ENTRY_HEADING = re.compile(r"^## \[(\d+\.\d+\.\d+)\] - (\d{4}-\d{2}-\d{2})$", re.MULTILINE)
 # sha256 of the whole 4.7.0 section as committed in c061e80 (heading to the next
 # "## [" heading). The release history is append-only.
-_CHANGELOG_4_7_1_SHA256 = "c5b601ffd9316a6e3c708e584dfb2cad714168c28bef6be78f97ece0725b1ecd"
+_CHANGELOG_4_8_0_SHA256 = "80971da2cf281756a36b28cedac73edbe40934897b772d042998f0c1d01855a8"
 
 
 def _changelog_entries(text: str) -> list[tuple[str, str, str]]:
@@ -238,8 +238,8 @@ def test_changelog_names_the_paired_camoufox_build() -> None:
     assert version in section
 
 
-def test_changelog_entry_is_dated_after_4_7_1_and_history_is_untouched() -> None:
+def test_changelog_entry_is_dated_after_4_8_0_and_history_is_untouched() -> None:
     entries = _changelog_entries((_ROOT / "CHANGELOG.md").read_text(encoding="utf-8"))
-    assert entries[1][:2] == ("4.7.1", "2026-12-05")
-    assert datetime.date.fromisoformat(entries[0][1]) > datetime.date(2026, 12, 5)
-    assert hashlib.sha256(entries[1][2].encode()).hexdigest() == _CHANGELOG_4_7_1_SHA256
+    assert entries[1][:2] == ("4.8.0", "2026-12-12")
+    assert datetime.date.fromisoformat(entries[0][1]) > datetime.date(2026, 12, 12)
+    assert hashlib.sha256(entries[1][2].encode()).hexdigest() == _CHANGELOG_4_8_0_SHA256
