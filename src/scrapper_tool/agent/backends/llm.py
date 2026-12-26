@@ -365,7 +365,9 @@ def get_llm_backend(config: AgentConfig) -> LLMBackend:
         }[config.llm]
         api_key = config.llm_api_key.get_secret_value() if config.llm_api_key else None
         return cls(model=config.model, base_url=config.ollama_url, api_key=api_key)
-    msg = f"Unknown LLM backend: {config.llm!r}"
+    # Unreachable for a well-typed config (``llm`` is a Literal, which mypy 2.5
+    # narrows exhaustively), but a config built from raw env/dicts can still land here.
+    msg = f"Unknown LLM backend: {config.llm!r}"  # type: ignore[unreachable]
     raise ConfigurationError(msg)
 
 
